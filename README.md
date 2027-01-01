@@ -15,7 +15,7 @@ The package is on npm, and the same versions are on [GitHub Packages](https://gi
 ```json
 {
   "svelte": "^5.0.0",
-  "@sveltejs/kit": "^2.0.0"
+  "@sveltejs/kit": "^2.0.0 || ^3.0.0"
 }
 ```
 
