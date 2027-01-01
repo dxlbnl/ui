@@ -8,6 +8,8 @@ Design system for [dexterlabs.nl](https://dexterlabs.nl). SvelteKit component li
 pnpm add @dxlbnl/ui
 ```
 
+The package is on npm, and the same versions are on [GitHub Packages](https://github.com/dxlbnl/ui/packages). A project with `@dxlbnl:registry=https://npm.pkg.github.com` in its `.npmrc` gets it from there, which needs a token with `read:packages`. Every version that lands on `main` goes to GitHub Packages by itself; publishing to npm is done by hand.
+
 ## Peer dependencies
 
 ```json

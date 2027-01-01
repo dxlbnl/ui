@@ -1,0 +1,41 @@
+name: GitHub Packages
+
+# npm stays the place where this package is published by hand. This puts the same version on GitHub
+# Packages, because a site that installs other @dxlbnl packages there needs this one there too.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: github-packages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@dxlbnl'
+      - name: Look up whether this version is there already
+        id: version
+        run: |
+          wanted=$(node -p "require('./package.json').version")
+          if npm view "@dxlbnl/ui@$wanted" version; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.new == 'true'
+        run: |
+          npm install --global pnpm@10.28.0
+          pnpm install --frozen-lockfile
+          npm publish
