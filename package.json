@@ -1,7 +1,11 @@
 {
   "name": "@dxlbnl/ui",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dxlbnl/ui.git"
+  },
   "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -24,7 +28,7 @@
   ],
   "peerDependencies": {
     "svelte": "^5.0.0",
-    "@sveltejs/kit": "^2.0.0"
+    "@sveltejs/kit": "^2.0.0 || ^3.0.0"
   },
   "scripts": {
     "dev": "vite dev",
